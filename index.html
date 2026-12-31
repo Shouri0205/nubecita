@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Para mi nubecita</title>
+<link rel="icon" id="icono">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header>
+  <button class="logo" data-ir="inicio" aria-label="Inicio"><img data-img="corazon" alt="Snoopy"></button>
+  <span class="marca">mi nubecita</span>
+  <nav id="puntos"></nav>
+</header>
+<main>
+
+<section id="inicio" class="vista">
+  <div class="centro">
+    <div class="logo-grande"><img data-img="corazon" alt="Snoopy abrazando un corazón"></div>
+    <h1 class="gotica">Para mi nubecita</h1>
+    <p class="sub">Un pedacito de internet que solo existe para ti.</p>
+    <button class="btn" data-ir="amigos">Entrar</button>
+  </div>
+</section>
+
+<section id="amigos" class="vista">
+  <h2>Snoopy y compañía</h2>
+  <p class="sub">Toca cada tarjeta para darle la vuelta</p>
+  <div class="tarjetas" id="tarjetas"></div>
+</section>
+
+<section id="bugambilia" class="vista">
+  <div class="guirnalda" aria-hidden="true"></div>
+  <h2 class="gotica titulo-flor">Flores para ti</h2>
+  <p class="sub">Toca las flores: cada una guarda un mensajito. Desliza para mecer el ramo.</p>
+  <div class="marco"><canvas id="ramo" aria-label="Ramo interactivo de bugambilias"></canvas><div id="notaFlor" class="nota-flor" hidden></div></div>
+  <p class="contador" id="contFlor">Mensajes descubiertos: 0 / 8</p>
+  <button class="btn suave" id="regar">Hacerlas florecer otra vez</button>
+  <div class="separador">❀ ✿ ❀</div>
+  <article class="pergamino" id="textoBugambilia"></article>
+  <figure class="foto"><img data-img="veranera" alt="Bugambilia en flor"><figcaption>Así de bonita, así de terca.</figcaption></figure>
+</section>
+
+<section id="canciones" class="vista">
+  <h2>Tres canciones, una sola persona</h2>
+  <div id="discos"></div>
+</section>
+
+<section id="carta" class="vista">
+  <h2>Tienes correo</h2>
+  <p class="sub" id="pistaSobre">Toca el sello</p>
+  <div class="escena-sobre" id="sobre">
+    <div class="s-fondo"></div>
+    <div class="s-hoja">para ti</div>
+    <div class="s-frente"></div>
+    <div class="s-solapa"></div>
+    <button class="sello" id="sello" aria-label="Abrir la carta"></button>
+    <span class="s-para">Para: mi nubecita</span>
+  </div>
+  <div class="carta-abierta" id="cartaAbierta" hidden>
+    <div class="papel"><div id="hoja"></div><div class="sello mini" id="selloMini"></div></div>
+    <div class="paginas"><button class="btn suave" id="pagAnt">‹ Hoja anterior</button><span id="pagNum"></span><button class="btn suave" id="pagSig">Siguiente hoja ›</button></div>
+    <button class="enlace" id="cerrarCarta">Guardar en el sobre</button>
+  </div>
+</section>
+
+<section id="juego" class="vista">
+  <h2>La aventura de las tres misiones</h2>
+  <div class="marcador">
+    <div><small>Puntos</small><b id="hPuntos">0</b></div>
+    <div><small>Vidas</small><b id="hVidas">♥♥♥</b></div>
+    <div class="energia"><small>Energía</small><i><u id="hEnergia"></u></i></div>
+    <div><small>Nivel</small><b id="hNivel">1/3</b></div>
+    <div class="mision"><small>Misión</small><b id="hMision">—</b></div>
+  </div>
+  <div class="pantalla" id="pantalla">
+    <div class="capa" id="capaJuego"><img id="capaImg" alt=""><h3 id="capaTitulo"></h3><p id="capaTexto"></p><button class="btn" id="capaBtn"></button></div>
+  </div>
+  <div class="mandos"><button id="mIzq" aria-label="Izquierda">◀</button><button id="mSalto">Saltar</button><button id="mDer" aria-label="Derecha">▶</button></div>
+</section>
+
+<section id="quiz" class="vista">
+  <h2>El examen más serio del mundo</h2>
+  <div class="quiz-caja" id="cajaQuiz"></div>
+</section>
+
+<section id="regalos" class="vista">
+  <h2>Tres regalitos</h2>
+  <p class="sub">Toca uno para abrirlo</p>
+  <div class="regalos" id="cajasRegalo"></div>
+  <p class="respuesta" id="finRegalos"></p>
+  <div class="modal" id="modalRegalo" hidden><div class="tarjeta-regalo"><img id="regImg" alt="Snoopy"><h3 id="regPregunta"></h3><div class="opciones" id="regOpc"></div></div></div>
+</section>
+
+<section id="columpio" class="vista plena oscura">
+  <canvas id="paisaje"></canvas>
+  <h2 class="gracias">Gracias por visitar un pedacito virtual de mí para ti, mi nubecita</h2>
+  <div class="franja">
+    <p class="gotica">Me preguntaste un día cuánto te amo</p>
+    <button class="btn" data-ir="galaxia">Tu respuesta</button>
+  </div>
+</section>
+
+<section id="galaxia" class="vista plena oscura">
+  <canvas id="cielo"></canvas>
+  <p class="ayuda">Arrastra para viajar · pellizca o usa la rueda para acercar · toca los lugares</p>
+  <div class="lugares" id="chips"></div>
+  <div class="zoom"><button id="zMas" aria-label="Acercar">+</button><button id="zMenos" aria-label="Alejar">−</button><button id="zCentro" aria-label="Centrar">⌖</button></div>
+  <canvas id="minimapa" width="220" height="220" aria-hidden="true"></canvas>
+  <div class="ficha" id="ficha" hidden><h3 id="fichaT"></h3><p id="fichaP"></p><button class="btn" id="fichaIr" hidden>Cruzar el portal</button><button class="enlace" id="fichaX">cerrar</button></div>
+</section>
+
+<section id="brindis" class="vista plena oscura">
+  <canvas id="fuegos"></canvas>
+  <div class="deseo">
+    <h2 class="gotica">Nuestro próximo año</h2>
+    <p id="faltan">Faltan para brindar</p>
+    <div class="reloj" id="reloj"></div>
+    <p class="frase">Mi primer deseo ya lo sé: que sigas aquí.<br>Ahora escribe el tuyo y suéltalo al cielo.</p>
+    <form id="formDeseo"><input id="textoDeseo" maxlength="40" placeholder="Mi deseo es…" aria-label="Tu deseo"><button class="btn">Soltar farolito</button></form>
+    <button class="btn suave" data-ir="inicio">Volver al principio</button>
+  </div>
+</section>
+</main>
+
+<footer>
+  <button class="btn suave" id="regresar">← Regresar</button>
+  <span id="donde"></span>
+  <button class="btn" id="avanzar">Avanzar →</button>
+</footer>
+<canvas id="lluviaPetalos" aria-hidden="true"></canvas>
+<div id="tocadiscos" hidden>
+  <p class="gotica">Poniendo tu canción…</p>
+  <div class="mesa"><div class="plato"><div class="lp" id="lp"><span id="lpTitulo"></span></div></div><div class="brazo"><i></i></div><div class="perilla"></div></div>
+  <div class="ecualizador"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+  <p id="estadoDisco"></p>
+  <div class="fila"><a class="btn" id="irYt">YouTube</a><a class="btn verde" id="irSp">Spotify</a><button class="btn suave" id="cerrarDisco">Cerrar</button></div>
+</div>
+<div id="castigo" hidden><h2>POR ESCOGER NO TE MANDO A GOOGLE A QUE BUSQUES CÓMO HACER MÁS CASO</h2><img data-img="lengua" alt=""><b id="cuenta">10</b></div>
+
+<script src="app.js"></script>
+</body>
+</html>
